@@ -1,0 +1,114 @@
+[
+  {
+    "id": "g1",
+    "n": "ASSASSINS CREED MIRAGE",
+    "p": "PS4",
+    "g": "Action • Adventure",
+    "img": "images/AC-MIRAGE.jpg"
+  },
+  {
+    "id": "g2",
+    "n": "Grand Theft Auto: San Andreas",
+    "p": "PS2",
+    "g": "Open World • Action",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12120/header.jpg"
+  },
+  {
+    "id": "g3",
+    "n": "Resident Evil 4",
+    "p": "PS2",
+    "g": "Horror • Action",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254700/header.jpg"
+  },
+  {
+    "id": "g4",
+    "n": "The Last of Us",
+    "p": "PS3",
+    "g": "Action • Story",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg"
+  },
+  {
+    "id": "g5",
+    "n": "God of War III",
+    "p": "PS3",
+    "g": "Action • Adventure",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"
+  },
+  {
+    "id": "g6",
+    "n": "Red Dead Redemption 2",
+    "p": "PS4",
+    "g": "Open World • Action",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+  },
+  {
+    "id": "g7",
+    "n": "Marvel's Spider-Man",
+    "p": "PS4",
+    "g": "Action • Adventure",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg"
+  },
+  {
+    "id": "g8",
+    "n": "God of War",
+    "p": "PS4",
+    "g": "Action • Adventure",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"
+  },
+  {
+    "id": "g9",
+    "n": "Elden Ring",
+    "p": "PS5",
+    "g": "RPG • Open World",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg"
+  },
+  {
+    "id": "g10",
+    "n": "Tekken 8",
+    "p": "PS5",
+    "g": "Fighting",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/header.jpg"
+  },
+  {
+    "id": "g11",
+    "n": "ASSASSINS CREED VALHALLA",
+    "p": "PS5",
+    "g": "Action • Adventure",
+    "img": "images/AC-VALHALLA.jpg"
+  },
+  {
+    "id": "g12",
+    "n": "The Witcher 3",
+    "p": "PS4",
+    "g": "RPG • Open World",
+    "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg"
+  },
+  {
+    "id": "g13",
+    "n": "The Evil Within",
+    "p": "PS4",
+    "g": "Horror",
+    "img": "images/THE-EVIL-WITHIN.jpg"
+  },
+  {
+    "id": "g14",
+    "n": "A WAY OUT",
+    "p": "PS4",
+    "g": "Adventure • Multiplayer",
+    "img": "images/A-WAY-OUT.jpg"
+  },
+  {
+    "id": "g15",
+    "n": "ASSASSINS CREED IV BLACK FLAG",
+    "p": "PS3",
+    "g": "Action • Open World • Single-player",
+    "img": "images/AC-BLACK-FLAG.jpg"
+  },
+  {
+    "id": "g16",
+    "n": "ASSASSINS CREED IV BLACK FLAG",
+    "p": "PS4",
+    "g": "Action • Open World • Single-player",
+    "img": "images/AC-BLACK-FLAG.jpg"
+  }
+]
