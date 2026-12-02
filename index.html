@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>Syaimo Gamez II — Game Store</title>
+<style>
+:root{--bg:#080b12;--panel:#111724;--panel2:#171f2e;--text:#f4f7fb;--muted:#9ba8ba;--red:#ff3d4f;--cyan:#35d6d0;--line:#263246}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#18283a 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#080b12ed;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.3px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--red),#9d1d45);display:grid;place-items:center;font-size:19px;box-shadow:0 8px 25px #ff3d4f35}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:700}.navlinks{display:flex;gap:24px;color:#c2ccda;font-size:13px}.navlinks a:hover{color:var(--cyan)}.wa{background:var(--red);padding:12px 17px;border-radius:11px;font-weight:800;font-size:13px;box-shadow:0 8px 25px #ff3d4f30;border:0;color:white;display:inline-block}
+.hero{padding:68px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2.5px;font-size:11px;text-transform:uppercase}.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.04;margin:16px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);line-height:1.8;max-width:540px}.hero-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.btn{padding:14px 19px;border-radius:12px;font-weight:800;font-size:13px;display:inline-block;border:0;cursor:pointer}.primary{background:var(--red);color:white}.secondary{border:1px solid var(--line);background:#ffffff08;color:white}
+.hero-art{min-height:300px;border:1px solid #ffffff18;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(145deg,#1d2b43,#101522 60%,#351522);padding:25px;display:flex;align-items:end}.hero-art:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,#ff3d4f88,transparent 68%);right:5%;top:-20%}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b12 0,transparent 75%)}.console{position:absolute;right:8%;top:22%;width:58%;height:130px;border-radius:22px;background:linear-gradient(135deg,#dce3ed,#626d7e 45%,#252d3b);transform:rotate(-12deg);box-shadow:0 25px 55px #0009}.console:after{content:"";position:absolute;left:20%;right:20%;top:44%;height:12px;border-radius:10px;background:#1b2330;box-shadow:0 0 20px #35d6d0}.hero-label{position:relative;z-index:1}.hero-label b{font-size:26px}.hero-label div{color:#b8c3d3;font-size:12px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 52px}.stat{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:14px}.stat b{font-size:22px}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.section-head h2{font-size:27px;margin:7px 0 0}.section-head p{color:var(--muted);font-size:12px;margin:0}
+.tools{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}.search,.field,textarea,select{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px;color:white;outline:none;width:100%}.search{flex:1;min-width:220px}.filter{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:#dce5f0;cursor:pointer}.filter.active{background:var(--red);border-color:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#52647e;box-shadow:0 16px 35px #0005}.cover{height:210px;position:relative;overflow:hidden;background:#1b2433}.cover img{width:100%;height:100%;object-fit:cover}.platform{position:absolute;top:11px;left:11px;background:#080b12d9;border:1px solid #ffffff22;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:.8px}.game-info{padding:14px}.game-info h3{font-size:14px;margin:0 0 7px}.genre{font-size:11px;color:var(--muted)}.game-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:8px}.price{font-size:12px;color:var(--cyan);font-weight:800}.order{font-size:11px;font-weight:800;color:white;background:#28364a;padding:8px 10px;border-radius:8px;white-space:nowrap}.empty{grid-column:1/-1;color:var(--muted);padding:35px;text-align:center}
+.banner{margin:55px 0;background:linear-gradient(110deg,#3b1422,#182438 70%);border:1px solid #ffffff1b;border-radius:20px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{margin:0 0 7px}.banner p{margin:0;color:#bac6d5;font-size:13px;line-height:1.6}.banner .wa{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.admin-trigger{background:transparent;border:1px solid var(--line);color:#9ba8ba;padding:8px 11px;border-radius:9px;font-size:11px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#000c;padding:18px;overflow:auto}.modal.show{display:block}.admin-box{max-width:900px;margin:25px auto;background:#0e1521;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 80px #000b}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.admin-head h2{margin:0}.close{background:#263246;color:white;border:0;border-radius:9px;padding:9px 13px;cursor:pointer}.notice{background:#182438;border:1px solid #33445d;color:#cbd7e6;border-radius:11px;padding:13px;font-size:12px;line-height:1.6;margin-bottom:18px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-grid .wide{grid-column:1/-1}.field-label{font-size:12px;color:#cbd7e6;display:block;margin:0 0 6px}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.small-btn{border:1px solid var(--line);background:#202c3e;color:white;padding:10px 13px;border-radius:9px;cursor:pointer;font-size:12px}.small-btn.red{background:var(--red);border-color:var(--red)}.game-list{display:grid;gap:8px;margin-top:14px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#141e2d;border:1px solid var(--line);padding:10px;border-radius:10px;font-size:12px}.admin-item span{color:var(--muted)}.admin-item button{margin-left:5px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:230px}.navlinks{display:none}}
+@media(max-width:620px){.wrap{padding:0 15px}.nav{min-height:66px}.brand{font-size:13px}.nav>.wa{padding:10px 12px;font-size:11px}.hero{padding:45px 0 30px}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:18px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.cover{height:170px}.game-info{padding:11px}.game-info h3{font-size:12px}.banner{display:block}.banner .wa{display:inline-block;margin-top:18px}.section-head h2{font-size:23px}.admin-grid{grid-template-columns:1fr}.admin-grid .wide{grid-column:auto}.admin-box{padding:15px}.admin-item{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#"><span class="logo">SG</span><span>SYAIMO GAMEZ II<small>PLAY • GAME • SERVICE</small></span></a>
+ <nav class="navlinks"><a href="#katalog">Katalog Game</a><a href="#layanan">Layanan</a><a href="#kontak">Kontak</a></nav>
+ <a class="wa" href="https://wa.me/6285176719954?text=Halo%20Syaimo%20Gamez%20II%2C%20saya%20mau%20tanya%20katalog%20game." target="_blank" rel="noopener">Chat WhatsApp ↗</a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">Your game destination</div><h1>Temukan game<br><span>favoritmu.</span></h1>
+ <p>Katalog game PlayStation PS2, PS3, PS4, dan PS5. Cari judul game favoritmu, lalu hubungi Syaimo Gamez II untuk cek ketersediaan dan layanan.</p>
+ <div class="hero-actions"><a class="btn primary" href="#katalog">Jelajahi katalog ↓</a><a class="btn secondary" href="https://wa.me/6285176719954" target="_blank" rel="noopener">Konsultasi dulu</a></div></div>
+ <div class="hero-art"><div class="console"></div><div class="hero-label"><b>LEVEL UP YOUR PLAY</b><div>Game collection • Isi game • Service PlayStation</div></div></div>
+</section>
+<div class="stats"><div class="stat"><b>4 Generasi</b><span>PS2 • PS3 • PS4 • PS5</span></div><div class="stat"><b>Fast Response</b><span>Respon pertanyaan melalui WhatsApp</span></div><div class="stat"><b>Samarinda</b><span>Layanan home call sesuai area</span></div></div>
+<section id="katalog">
+ <div class="section-head"><div><div class="eyebrow">Game collection</div><h2>Katalog Game</h2></div><p>Pilih platform untuk mulai mencari</p></div>
+ <div class="tools"><input id="search" class="search" placeholder="Cari judul atau genre game..." aria-label="Cari game"><button class="filter active" data-filter="Semua">Semua</button><button class="filter" data-filter="PS2">PS2</button><button class="filter" data-filter="PS3">PS3</button><button class="filter" data-filter="PS4">PS4</button><button class="filter" data-filter="PS5">PS5</button></div>
+ <div class="grid" id="games"><div class="empty">Memuat katalog game...</div></div>
+</section>
+<section class="banner" id="layanan"><div><h2>Belum menemukan game yang dicari?</h2><p>Tanyakan judul game, update, DLC, atau kebutuhan isi game langsung kepada kami.<br>Harga dan ketersediaan dikonfirmasi melalui WhatsApp.</p></div><a class="wa" href="https://wa.me/6285176719954?text=Halo%20Syaimo%2C%20saya%20ingin%20tanya%20game." target="_blank" rel="noopener">Tanya via WhatsApp ↗</a></section>
+</main>
+<footer id="kontak"><div class="wrap foot"><span>© 2026 Syaimo Gamez II. All rights reserved.</span><span>Fast respon • Amanah • Bergaransi</span><span>WhatsApp: 0851-7671-9954</span><button class="admin-trigger" id="openAdmin">Admin katalog</button></div></footer>
+
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="admin-box">
+  <div class="admin-head"><h2 id="adminTitle">Kelola Katalog Game</h2><button class="close" id="closeAdmin">Tutup ✕</button></div>
+  <div class="notice"><b>Cara kerja admin:</b> perubahan disimpan di browser/perangkat ini. Agar pelanggan lain melihat perubahan, klik <b>Ekspor games.json</b>, lalu unggah file tersebut ke repositori GitHub Pages (folder utama/root) dan commit perubahan. Ini adalah admin sederhana tanpa server/database.</div>
+  <form id="gameForm">
+   <input type="hidden" id="editId">
+   <div class="admin-grid">
+    <div><label class="field-label" for="gameName">Nama game *</label><input class="field" id="gameName" required maxlength="100" placeholder="Contoh: God of War"></div>
+    <div><label class="field-label" for="gamePlatform">Platform *</label><select class="field" id="gamePlatform"><option>PS2</option><option>PS3</option><option>PS4</option><option>PS5</option></select></div>
+    <div><label class="field-label" for="gameGenre">Genre</label><input class="field" id="gameGenre" maxlength="100" placeholder="Action • Adventure"></div>
+    <div><label class="field-label" for="gameImage">URL gambar cover</label><input class="field" id="gameImage" type="url" placeholder="https://.../cover.jpg"></div>
+   </div>
+   <div class="admin-actions"><button class="small-btn red" type="submit" id="saveGame">Simpan game</button><button class="small-btn" type="button" id="cancelEdit">Bersihkan form</button></div>
+  </form>
+  <div class="admin-actions">
+   <button class="small-btn" id="exportJson" type="button">Ekspor games.json</button>
+   <label class="small-btn" for="importJson">Impor games.json</label><input id="importJson" type="file" accept=".json,application/json" hidden>
+   <button class="small-btn" id="resetLocal" type="button">Muat ulang data publik</button>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">Manage games</div><h2 style="font-size:19px">Daftar game</h2></div><p id="gameCount"></p></div>
+  <div class="game-list" id="adminList"></div>
+ </div>
+</div>
+
+<script>
+const SEED_GAMES = [
+{id:"g1",n:"ASSASSINS CREED MIRAGE",p:"PS4",g:"Action • Adventure",img:"images/AC-MIRAGE.jpg"},
+{id:"g2",n:"Grand Theft Auto: San Andreas",p:"PS2",g:"Open World • Action",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12120/header.jpg"},
+{id:"g3",n:"Resident Evil 4",p:"PS2",g:"Horror • Action",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254700/header.jpg"},
+{id:"g4",n:"The Last of Us",p:"PS3",g:"Action • Story",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg"},
+{id:"g5",n:"God of War III",p:"PS3",g:"Action • Adventure",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"},
+{id:"g6",n:"Red Dead Redemption 2",p:"PS4",g:"Open World • Action",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"},
+{id:"g7",n:"Marvel's Spider-Man",p:"PS4",g:"Action • Adventure",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg"},
+{id:"g8",n:"God of War",p:"PS4",g:"Action • Adventure",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"},
+{id:"g9",n:"Elden Ring",p:"PS5",g:"RPG • Open World",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg"},
+{id:"g10",n:"Tekken 8",p:"PS5",g:"Fighting",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/header.jpg"},
+{id:"g11",n:"ASSASSINS CREED VALHALLA",p:"PS5",g:"Action • Adventure",img:"images/AC-VALHALLA.jpg"},
+{id:"g12",n:"The Witcher 3",p:"PS4",g:"RPG • Open World",img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg"},
+{id:"g13",n:"The Evil Within",p:"PS4",g:"Horror",img:"images/THE-EVIL-WITHIN.jpg"},
+{id:"g14",n:"A WAY OUT",p:"PS4",g:"Adventure • Multiplayer",img:"images/A-WAY-OUT.jpg"},
+{id:"g15",n:"ASSASSINS CREED IV BLACK FLAG",p:"PS3",g:"Action • Open World • Single-player",img:"images/AC-BLACK-FLAG.jpg"},
+{id:"g16",n:"ASSASSINS CREED IV BLACK FLAG",p:"PS4",g:"Action • Open World • Single-player",img:"images/AC-BLACK-FLAG.jpg"}
+];
+const STORAGE_KEY="syaimo_gamez_catalog_v1";
+let games=[...SEED_GAMES],active="Semua";
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function safeImage(url){try{const u=new URL(url,location.href);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function saveLocal(){localStorage.setItem(STORAGE_KEY,JSON.stringify(games))}
+async function loadCatalog(){
+ try{const response=await fetch("games.json",{cache:"no-store"});if(response.ok){const data=await response.json();if(Array.isArray(data))games=data;}}
+ catch(e){}
+ try{const local=localStorage.getItem(STORAGE_KEY);if(local)games=JSON.parse(local);}
+ catch(e){console.warn("Data lokal tidak dapat dibaca",e)}
+ render();
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=games.filter(x=>(active==="Semua"||x.p===active)&&(`${x.n} ${x.g}`.toLowerCase().includes(q)));
+ $("games").innerHTML=list.length?list.map(x=>{
+ const img=safeImage(x.img);
+ return `<article class="game"><div class="cover">${img?`<img loading="lazy" src="${escapeHTML(img)}" alt="Cover ${escapeHTML(x.n)}" onerror="this.style.display='none'">`:""}<span class="platform">${escapeHTML(x.p)}</span></div><div class="game-info"><h3>${escapeHTML(x.n)}</h3><div class="genre">${escapeHTML(x.g||"Game PlayStation")}</div><div class="game-bottom"><span class="price">Tanya harga</span><a class="order" target="_blank" rel="noopener" href="https://wa.me/6285176719954?text=${encodeURIComponent("Halo Syaimo Gamez II, saya mau tanya game "+x.n+" untuk "+x.p+".")}">Pesan ↗</a></div></div></article>`
+ }).join(""):'<div class="empty">Game tidak ditemukan. Coba kata kunci lain.</div>';
+}
+function clearForm(){$("gameForm").reset();$("editId").value="";$("saveGame").textContent="Simpan game"}
+function updateAdminList(){
+ $("gameCount").textContent=games.length+" game";
+ $("adminList").innerHTML=games.length?games.map(x=>`<div class="admin-item"><div><b>${escapeHTML(x.n)}</b><br><span>${escapeHTML(x.p)} • ${escapeHTML(x.g||"Tanpa genre")}</span></div><div><button class="small-btn" data-edit="${escapeHTML(x.id)}">Edit</button><button class="small-btn" data-delete="${escapeHTML(x.id)}">Hapus</button></div></div>`).join(""):"<p class='genre'>Belum ada game.</p>";
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("search").addEventListener("input",render);
+$("openAdmin").addEventListener("click",()=>{$("adminModal").classList.add("show");updateAdminList()});
+$("closeAdmin").addEventListener("click",()=>$("adminModal").classList.remove("show"));
+$("adminModal").addEventListener("click",e=>{if(e.target===$("adminModal"))$("adminModal").classList.remove("show")});
+$("gameForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=$("editId").value||("game-"+Date.now());
+ const item={id,n:$("gameName").value.trim(),p:$("gamePlatform").value,g:$("gameGenre").value.trim(),img:$("gameImage").value.trim()};
+ if(!item.n)return alert("Nama game wajib diisi.");
+ if(item.img&&!safeImage(item.img))return alert("URL gambar harus menggunakan alamat http atau https yang valid.");
+ const index=games.findIndex(x=>x.id===id);if(index>=0)games[index]=item;else games.push(item);
+ saveLocal();clearForm();render();updateAdminList();
+});
+$("cancelEdit").addEventListener("click",clearForm);
+$("adminList").addEventListener("click",e=>{
+ const edit=e.target.dataset.edit,del=e.target.dataset.delete;
+ if(edit){const x=games.find(g=>g.id===edit);if(!x)return;$("editId").value=x.id;$("gameName").value=x.n;$("gamePlatform").value=x.p;$("gameGenre").value=x.g||"";$("gameImage").value=x.img||"";$("saveGame").textContent="Simpan perubahan";$("gameName").focus();}
+ if(del){const x=games.find(g=>g.id===del);if(x&&confirm('Hapus "'+x.n+'"?')){games=games.filter(g=>g.id!==del);saveLocal();render();updateAdminList();}}
+});
+$("exportJson").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify(games,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="games.json";a.click();URL.revokeObjectURL(url);
+});
+$("importJson").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(x=>x&&typeof x.n==="string"&&["PS2","PS3","PS4","PS5"].includes(x.p)))throw new Error("Format data tidak sesuai.");
+ games=data.map((x,i)=>({id:String(x.id||"import-"+Date.now()+"-"+i),n:x.n,p:x.p,g:String(x.g||""),img:String(x.img||"")}));
+ saveLocal();clearForm();render();updateAdminList();alert("Katalog berhasil diimpor ke browser ini.");
+ }catch(err){alert("Gagal impor: "+err.message)}e.target.value="";
+});
+$("resetLocal").addEventListener("click",async()=>{
+ if(!confirm("Hapus perubahan lokal dan muat ulang games.json dari website?"))return;
+ localStorage.removeItem(STORAGE_KEY);games=[...SEED_GAMES];await loadCatalog();updateAdminList();
+});
+loadCatalog();
+</script>
+</body>
+</html>
